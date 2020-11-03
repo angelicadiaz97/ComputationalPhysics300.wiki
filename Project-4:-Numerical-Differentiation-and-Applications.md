@@ -9,5 +9,9 @@ Specifically, we will be discussing the following:
 ## Definition of the Derivative 
 Let's recall the definition of the derivative in terms of limits:  
 
+The derivative of a function f(x) at x=a is the limit 
 
-![definition 1](https://latex.codecogs.com/gif.latex?%5Cfrac%7Bdf%7D%7Bdx%7D%20%3D%20%5Clim_%7Bh%20%5Cto%200%7D%5Cfrac%7Bf%28x&plus;h%29-f%28x%29%7D%7Bh%7D)
+
+![definition 1](https://latex.codecogs.com/gif.latex?%5Cfrac%7Bdf%7D%7Bdx%7D%20%3D%20%5Clim_%7Bh%20%5Cto%200%7D%5Cfrac%7Bf%28x&plus;h%29-f%28x%29%7D%7Bh%7D) 
+ 
+## Finite Difference Formulas 
