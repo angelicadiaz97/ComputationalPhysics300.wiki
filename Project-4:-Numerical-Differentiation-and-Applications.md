@@ -6,5 +6,8 @@ Specifically, we will be discussing the following:
 2. Complex Step 
 3. Cauchy Integral Formula. 
  
+## Definition of the Derivative 
+Let's recall the definition of the derivative in terms of limits: 
+$$f'(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x-a}$$
 
 
