@@ -20,16 +20,10 @@ The problem here is that numerically, h cannot be infinitesimal, so we need a fi
 
 ### Finite Difference Formulas 
 
-The approximation of derivatives by finite differences plays a central role in finite difference methods for the numerical solution of differential equations, especially boundary value problems. 
-
 There are three basic types of finite differences:  
 * Forward Difference  
 
   ![forward difference](https://latex.codecogs.com/gif.latex?%5Cfrac%7Bdf%7D%7Bdx%7D%20%3D%20%5Clim_%7Bh%20%5Cto%200%7D%20%5Cfrac%7Bf%28x&plus;h%29-f%28x%29%7D%7Bh%7D) 
-
-We can use Taylor Series Expansion to derive the Forward Differences Method:  
-
-
 
 
 * Backward Difference  
@@ -71,12 +65,30 @@ plt.legend(["theoretical f '(x)","Forward difference","Backward difference","Cen
 plt.grid()
 plt.show()
 
-#Notice that the central difference is closest to the theoretical as h-->0, the numerical solutions get closer to the analytical solutions 
+
 ```   
+![](https://github.com/angelicadiaz97/ComputationalPhysics300/blob/master/img/download.png?raw=true) 
 
+Notice that the central difference matches the curve for the theoretical derivative the best. Also, notice that as we decrease the step size h, as h-->0, the numerical solutions get closer to the analytical solutions and we get more accurate results. 
 
+As we can see, there is some error when using these methods.   
+Similarly, we can use the finite differences method to approximate second derivatives and even partial derivatives. That's why the approximation of derivatives by finite differences is important for solving differential equations numerically, especially boundary value problems. 
 
+The Forward Differences method can be derived using a Taylor Series Expansion. 
+
+Consider the Taylor expansion of f(x) about x: 
+
+![](https://latex.codecogs.com/gif.latex?%5Cdpi%7B150%7D%20%5Csmall%20f%27%28x%29%20%3D%20%5Cfrac%7Bf%28x&plus;h%29%20-%20f%28x%29%7D%7Bh%7D%20-%20%5Cfrac%7Bh%7D%7B2%7D%20f%27%27%28x%29%20-%20%5Cfrac%7Bh%5E2%7D%7B6%7D%20f%27%27%27%28x%29%20&plus;%20...)
 ### Complex Step Derivative 
+
+The Complex Step formula can be used to calculate first-order derivatives and gives a better result. 
+It can be obtained from adding a complex step ih to the Taylor series expansion. 
+The result is the following:  
+
+ 
+
+Now, let's compare the Complex Step method with the Finite Difference Method: 
+
 
 The advantages of the complex-step approximation approach over a standard finite difference include: 1)
 the Jacobian approximation is not subject to subtractive cancellations inherent in roundoff errors, 2) it can
@@ -84,3 +96,6 @@ be used on discontinuous functions, and 3) it is easy to implement in a black-bo
 applicable to general nonlinear functions. 
 
 ### Cauchy Integral Formula 
+
+The Cauchy Integral Formula can be used to calculate higher-order derivatives. 
+
