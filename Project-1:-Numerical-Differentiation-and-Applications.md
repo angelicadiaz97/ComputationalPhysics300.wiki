@@ -34,7 +34,9 @@ There are three basic types of finite differences:
  
   ![central difference](https://latex.codecogs.com/gif.latex?%5Cfrac%7Bdf%7D%7Bdx%7D%20%3D%20%5Clim_%7Bh%20%5Cto%200%7D%20%5Cfrac%7Bf%28x&plus;h/2%29-f%28x-h/2%29%7D%7Bh%7D) 
 
-For example, let's write a code to calculate the finite difference formulas and compare them to the what we should get theoretically: 
+For example, let's write a code to calculate the finite difference formulas and compare them to the what we should get analytically: 
+
+
  ```python
 #Let's plot the derivative of a function -x**4 + 4*x**3 + 2 with domain [-10,10] letting the step size h= 0.5 using all of the finite difference methods
 
@@ -119,10 +121,190 @@ when h=10e-8
 The complex-step approximation approach is more accurate than the standard finite difference methods because: 
 1)the Jacobian approximation does not cancel out when you subtract terms, which usually causes rounding errors, 2)it can be used on discontinuous functions, and 3) it is easily applied to general nonlinear functions. 
 
+Let's test all four methods and see which one is the most accurate! 
+
+```python
+#The following code uses an example from: 'The Complex-Step Derivative Approximation' by Martins et al.
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Define the function and parameters
+def f(x):
+    return np.exp(x)/((np.cos(x))**3 + np.sin(x)**3)
+
+
+N = 1000 #number of points
+
+x = np.linspace(-np.pi/4,np.pi/2, N) 
+y =  f(x)
+
+# find the derivative at pi/4
+point_x = np.pi/4
+point_y = f(point_x)
+
+# plot and label the figure
+plt.figure()
+plt.plot(x,y)
+plt.plot(point_x, point_y, 'o')
+
+plt.xlim((-np.pi/4, np.pi/2))
+plt.ylim((0, 6))
+
+plt.ylabel('f(x)')
+plt.xlabel('x')
+plt.annotate(xy=(-0.5,4),text=r'$f(x)=\frac{e^x}{\cos(x)^3+\sin(x)^3}$',fontsize=20)
+
+plt.plot()
+plt.show()
+
+x = np.pi/4
+fprime = df_analytic(x)
+print("The analytical derivative is", fprime)
+
+# Define the derivatives
+
+# complex step 
+def df_complex(x,h):
+    return np.imag(f(x + 1j*h))/h 
+fprimecp = df_complex(x,h)
+print("The complex step derivative is", fprimecp)
+
+# forward difference
+def df_ff(x,h):
+    return (f(x+h) - f(x))/h
+# backward difference
+def df_bf(x,h):
+    return (f(x) - f(x-h))/h
+# central difference
+def df_cf(x,h):
+    return (f(x+h) - f(x-h))/(2*h)
+fprimec = df_cf(x,h) 
+print("The central difference derivative is", fprimec)
+
+# analytical derivative 
+def df_analytic(x):
+    return ((np.exp(x)*(np.cos(3*x) + np.sin(3*x)/2 + (3*np.sin(x))/2)) / 
+            (np.cos(x)**3 + np.sin(x)**3)**2)
+
+
+# Test derivatives as a function of derivative step size from 10e-15 to 10e-1
+
+point_x = np.pi/4
+h_values = np.logspace(-15,-1,15)
+
+# find error for each type using error formula
+error_complex = np.zeros(h_values.shape)
+error_cf = np.zeros(h_values.shape)
+error_bf = np.zeros(h_values.shape)
+error_ff = np.zeros(h_values.shape)
+
+
+for i, h in enumerate(h_values):
+    error_complex[i] = np.abs(df_complex(point_x, h) - df_analytic(point_x))/np.abs(df_analytic(point_x))
+    error_ff[i] = np.abs(df_ff(point_x, h) - df_analytic(point_x))/np.abs(df_analytic(point_x))
+    error_bf[i] = np.abs(df_bf(point_x, h) - df_analytic(point_x))/np.abs(df_analytic(point_x))
+    error_cf[i] = np.abs(df_cf(point_x, h) - df_analytic(point_x))/np.abs(df_analytic(point_x))
+
+# Plot the results
+
+plt.figure()
+plt.loglog(h_values, error_complex, label='Complex step')
+plt.loglog(h_values, error_ff, label='Forward difference')
+plt.loglog(h_values, error_bf, label='Backward difference')
+plt.loglog(h_values, error_cf, label='Central-difference')
+
+plt.gca().invert_xaxis()
+plt.legend()
+plt.ylabel('Error')
+plt.xlabel('Step size (h)')
+
+plt.show() 
+
+```
+![graph1](https://github.com/angelicadiaz97/ComputationalPhysics300/blob/master/img/complex1.png?raw=true)
+
+The analytical derivative is 3.101766393836052
+The complex step derivative is 3.1442760406345602
+The central difference derivative is 3.0615118665681185
+
+![graph2](https://github.com/angelicadiaz97/ComputationalPhysics300/blob/master/img/complex2.png?raw=true)
 
 ## Higher Order Derivative Approximations 
 
 ### Cauchy Integral Formula 
 
 The Cauchy Integral Formula can be used to calculate higher-order derivatives. 
+* Cauchy's Integral Formula for derivatives from the textbook is: 
+
+    ![](https://latex.codecogs.com/gif.latex?%5CLARGE%20%5Cfrac%7Bd%5E%7Bn%7Df%7D%7Bdz_0%5E%7Bn%7D%7D%3D%5Cfrac%7Bm%21%7D%7B2%5Cpi%20i%7D%5Coint%20%5Cfrac%7Bf%28z%29%7D%7B%28z-z_0%29%5E%7Bn&plus;1%7D%7Ddz)
+
+```python
+
+#Based on 5.22 from Newman textbook
+#Let's write a program to calculate the first twenty derivatives of a complex function exp(2*z) using the Cauchy formula and letting N=1000
+
+from cmath import exp
+from numpy import pi,real, array
+
+def f(z):
+    return exp(2*z)
+
+def factorial(n):
+    if n<=0:
+        return 1
+    else:
+        return n*factorial(n-1)
+
+N = 10000
+for m in range(21):
+    fmprime = 0
+    for k in range(N):
+        fmprime += f(exp(1j*2*pi*k/N))*exp(-1j*2*pi*k*m/N)
+    print ("Derivative ",m, abs(fmprime)*factorial(m)/N)
+
+```
+Output: 
+
+Derivative  0 1.000000000000002 
+
+Derivative  1 1.9999999999999927 
+
+Derivative  2 3.99999999999999 
+
+Derivative  3 8.000000000000004 
+
+Derivative  4 16.000000000000018 
+
+Derivative  5 32.00000000000003 
+
+Derivative  6 64.00000000000023 
+
+Derivative  7 128.00000000000168 
+
+Derivative  8 255.9999999999871 
+
+Derivative  9 511.9999999999226 
+
+Derivative  10 1024.0000000004459 
+
+Derivative  11 2048.0000000048944 
+
+Derivative  12 4095.9999997308 
+
+Derivative  13 8191.999997679011 
+
+Derivative  14 16383.999965787554 
+
+Derivative  15 32767.999499965495 
+
+Derivative  16 65535.99560571488 
+
+Derivative  17 131071.92570951018 
+
+Derivative  18 262142.8310233911 
+
+Derivative  19 524271.2295622739 
+
+Derivative  20 1048246.157988135  
 
