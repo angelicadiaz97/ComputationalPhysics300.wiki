@@ -34,20 +34,20 @@ There are three basic types of finite differences:
  
   ![central difference](https://latex.codecogs.com/gif.latex?%5Cfrac%7Bdf%7D%7Bdx%7D%20%3D%20%5Clim_%7Bh%20%5Cto%200%7D%20%5Cfrac%7Bf%28x&plus;h/2%29-f%28x-h/2%29%7D%7Bh%7D) 
 
-For example, let's write a code to calculate the forward difference which is used most commonly: 
+For example, let's write a code to calculate the finite difference formulas and compare them to the what we should get theoretically: 
  ```python
-#let's plot the derivative of a function y=x**2 with domain [-5,5] letting h= 0.5 using all of the finite difference methods
+#Let's plot the derivative of a function -x**4 + 4*x**3 + 2 with domain [0,3] letting the step size h= 0.5 using all of the finite difference methods
 
 import numpy as np 
 import matplotlib.pyplot as plt
 
 #define the function and parameters
 f = lambda x: -x**4 + 4*x**3 + 2
-df = lambda x: -4*x**3 + 12*x**2 
+df = lambda x: -4*x**3 + 12*x**2 #manually took derivative of f 
 h = 0.5
 
-#draw the plot
-x = np.linspace(0,3,100) #100 points
+#draw the plots
+x = np.linspace(0,3,100) #Use 100 points
 plt.plot(x,df(x),"k")
 # Forward difference  
 dff1 = ((f(x+h) - f(x))/h)
@@ -71,8 +71,11 @@ plt.show()
 
 Notice that the central difference matches the curve for the theoretical derivative the best. Also, notice that as we decrease the step size h, as h-->0, the numerical solutions get closer to the analytical solutions and we get more accurate results. 
 
-As we can see, there is some error when using these methods.   
 Similarly, we can use the finite differences method to approximate second derivatives and even partial derivatives. That's why the approximation of derivatives by finite differences is important for solving differential equations numerically, especially boundary value problems. 
+
+But there is one problem... As we can see, there is some error when using these methods. 
+The question becomes: How can we obtain more accurate results for our numerical calculations? 
+We know that decreasing the step size helps, as well as  
 
 The Forward Differences method can be derived using a Taylor Series Expansion. 
 
