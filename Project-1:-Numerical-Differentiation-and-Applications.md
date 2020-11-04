@@ -316,3 +316,7 @@ Derivative  19 524271.2295622739
 Derivative  20 1048246.157988135  
 
 * The following link shows a good numerical demonstration of Cauchy Theorem: [Cauchy Theorem Example](http://people.exeter.ac.uk/sh481/cauchy-theorem.html) 
+
+# Conclusion 
+
+Each method has its pros and cons for numerically approximating derivatives. It really just depends on what you are trying to do. If you need a quick first derivative calculation and don't need to be extremely accurate, you can use a simple central difference formula. The complex step is better for more accurate results, and the Cauchy formula can be applied to obtain higher order derivatives.
