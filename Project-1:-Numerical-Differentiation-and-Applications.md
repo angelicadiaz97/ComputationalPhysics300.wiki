@@ -111,6 +111,10 @@ Let F(z) be analytic, let x be a point on the real axis, and let h be a real par
 
 ![](https://latex.codecogs.com/gif.latex?%5Cdpi%7B150%7D%20%5Cbegin%7Balign%7D%5Cbegin%7Baligned%7D%5Cbegin%7Bsplit%7Df%28x&plus;%20i%20h%29%20%26%3D%20f%28x%29%20&plus;%20i%20h%20f%27%28x%29%20-%20%5Cfrac%7Bh%5E2%7D%7B2%21%7D%20f%27%27%28x%29%20-%20%5Cfrac%7Bi%20h%5E3%7D%7B3%21%7D%20f%5E%7B%283%29%7D%28x%29%20&plus;%20%5Cfrac%7Bh%5E4%7D%7B4%21%7D%20f%5E%7B%284%29%7D%28x%29%20&plus;%20%5C%5C%5Cend%7Bsplit%7D%5C%5C%5Cbegin%7Bsplit%7D%26%20%5Cfrac%7Bi%20h%5E5%7D%7B5%21%7D%20f%5E%7B%285%29%7D%28x%29%20-%20%5Cfrac%7Bh%5E6%7D%7B6%21%7D%20f%5E%7B%286%29%7D%28x%29%20-...%5C%5C%5Cend%7Bsplit%7D%5Cend%7Baligned%7D%5Cend%7Balign%7D)
 
+Which becomes 
+
+![](https://latex.codecogs.com/gif.latex?%5Cdpi%7B150%7D%20F%27%28x%29%20%5Capprox%20Im%28F%28x&plus;ih%29%29/h)
+when h=10e-8 
 
 The complex-step approximation approach is more accurate than the standard finite difference methods because: 
 1)the Jacobian approximation does not cancel out when you subtract terms, which usually causes rounding errors, 2)it can be used on discontinuous functions, and 3) it is easily applied to general nonlinear functions. 
