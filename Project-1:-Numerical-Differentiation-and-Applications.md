@@ -2,14 +2,14 @@
 
 The purpose of this wiki page is to introduce different approaches to compute the derivative and describe their applications to some specific problems. 
 In particular, we will be discussing the following: 
-1. Finite Difference Method
+1. Finite Difference Methods
 2. Complex Step Derivative 
 3. Cauchy Integral Formula 
  
 ## Definition of the Derivative 
 The derivative of a function y = f(x) is a measure of how y changes with respect to x and is denoted as f'(x) or df/dx. 
 
-Let's recall the definition of the derivative in terms of limits:  
+Let's recall the definition of the derivative in terms of limits.  
 
 The derivative of a function f at a point x is the limit: 
 
@@ -45,7 +45,7 @@ import matplotlib.pyplot as plt
 
 #define the function and parameters
 f = lambda x: -x**4 + 4*x**3 + 2
-df = lambda x: -4*x**3 + 12*x**2 #manually took derivative of f 
+df = lambda x: -4*x**3 + 12*x**2 #analytical derivative of f 
 h = 0.5
 
 #draw the plots
@@ -63,7 +63,7 @@ plt.plot(x,dff3,'--g')
 
 plt.xlabel('x')
 plt.ylabel('f(x)') 
-plt.legend(["theoretical f '(x)","Forward difference","Backward difference","Central difference"])
+plt.legend(["analytical f '(x)","Forward difference","Backward difference","Central difference"])
 plt.grid()
 plt.show()
 
@@ -72,7 +72,7 @@ plt.show()
 ![](https://github.com/angelicadiaz97/ComputationalPhysics300/blob/master/img/-10to10.png?raw=true)
 
 So far, the results look pretty good. 
-Notice that the central difference matches the curve for the theoretical derivative the best. Also, notice that as we decrease the step size h (as h-->0), the numerical solutions get closer to the analytical solution and we get more accurate results. 
+Notice that the central difference matches the curve for the analytical derivative the best. Also, notice that as we decrease the step size h (as h-->0), the numerical solutions get closer to the analytical solution and we get more accurate results. 
 
 But what happens if we zoom into the domain a bit? Let's say, [0,3]. 
  
@@ -82,15 +82,15 @@ We get this:
 
 *There is one problem...*
 
-As we can see, there is some error when using these methods. 
+As we can see, there is some error when using these methods, the curves do not fit accurately. 
 The question then becomes: How can we obtain more accurate results for our numerical calculations? 
 We know that decreasing the step size helps, but what else? We will revisit this shortly.  
 
-We can also use the finite differences method to approximate second derivatives and even partial derivatives. That's why the approximation of derivatives by finite differences is important for solving differential equations numerically, especially boundary value problems. 
+We can also use the finite differences method to approximate second derivatives and even partial derivatives. The approximation of derivatives by finite differences is therefore important for solving differential equations numerically, especially boundary value problems. 
 
 Now, revisiting our question from earlier. 
 
-Our results from earlier have some margin of error due to rounding and approximation as h-->0. 
+Our previous results have some margin of error due to rounding and approximation as h-->0. 
 
 We can find some error formulas for our approximations by using Taylor expansion. 
 
@@ -98,12 +98,12 @@ We can find some error formulas for our approximations by using Taylor expansion
 
 ![](https://latex.codecogs.com/gif.latex?%5Cdpi%7B150%7D%20%5Csmall%20f%27%28x%29%20%3D%20%5Cfrac%7Bf%28x&plus;h%29%20-%20f%28x%29%7D%7Bh%7D%20-%20%5Cfrac%7Bh%7D%7B2%7D%20f%27%27%28x%29%20-%20%5Cfrac%7Bh%5E2%7D%7B6%7D%20f%27%27%27%28x%29%20&plus;%20...)
 
-Using this formula, the error margin will be large for the Taylor expansion on forward and backward differences as h gets smaller. There is some rounding error when subtracting terms and we need to be careful to not have a discontinuity. Thus, it is better to use Taylor expansion on the central difference, which is much more accurate.  
+Using this formula, the error margin will be large for the Taylor expansion on forward and backward differences as h gets smaller. There is some rounding error when subtracting the terms and we need to be careful to not have a discontinuity. Thus, it is better to use Taylor expansion on the central difference, which is much more accurate.  
 
 ### Complex Step Derivative 
 
 The Complex Step formula can be used to calculate first-order derivatives and gives an even better result. 
-Complex step differentiation uses complex arithmetic to obtain the numerical value of the first derivative of a real-valued analytic function of a real variable, avoiding the precision loss in the finite differences methods. 
+Complex step differentiation uses complex arithmetic to obtain the numerical value of the first derivative of a real-valued analytic function of a real variable, avoiding the inaccuracies in the finite differences methods. 
 
 It can be obtained from adding a complex step ih to the Taylor series expansion of f(x) about x. 
 
@@ -239,10 +239,12 @@ The Cauchy Integral Formula can be used to calculate higher-order derivatives.
 
     ![](https://latex.codecogs.com/gif.latex?%5CLARGE%20%5Cfrac%7Bd%5E%7Bn%7Df%7D%7Bdz_0%5E%7Bn%7D%7D%3D%5Cfrac%7Bm%21%7D%7B2%5Cpi%20i%7D%5Coint%20%5Cfrac%7Bf%28z%29%7D%7B%28z-z_0%29%5E%7Bn&plus;1%7D%7Ddz)
 
+This formula allows us to calculate n-th order derivatives by turning them into integrals. 
+
 ```python
 
 #Based on 5.22 from Newman textbook
-#Let's write a program to calculate the first twenty derivatives of a complex function exp(2*z) using the Cauchy formula and letting N=1000
+#Let's write a program to calculate the first twenty derivatives of a complex function f(z)=exp(2*z) at z=0 using the Cauchy formula and letting N=1000.
 
 from cmath import exp
 from numpy import pi,real, array
