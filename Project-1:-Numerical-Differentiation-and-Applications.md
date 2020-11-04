@@ -116,6 +116,7 @@ Let F(z) be analytic, let x be a point on the real axis, and let h be a real par
 Which becomes 
 
 ![](https://latex.codecogs.com/gif.latex?%5Cdpi%7B150%7D%20F%27%28x%29%20%5Capprox%20Im%28F%28x&plus;ih%29%29/h)
+ 
 when h=10e-8 
 
 The complex-step approximation approach is more accurate than the standard finite difference methods because: 
@@ -224,11 +225,15 @@ plt.show()
 ```
 ![graph1](https://github.com/angelicadiaz97/ComputationalPhysics300/blob/master/img/complex1.png?raw=true)
 
-The analytical derivative is 3.101766393836052
-The complex step derivative is 3.1442760406345602
+The analytical derivative is 3.101766393836052 
+
+The complex step derivative is 3.1442760406345602 
+
 The central difference derivative is 3.0615118665681185
 
 ![graph2](https://github.com/angelicadiaz97/ComputationalPhysics300/blob/master/img/complex2.png?raw=true)
+
+Here we can see that the complex step function is accurate for small step sizes, whereas the finite difference methods never matches with a high degree of accuracy. 
 
 ## Higher Order Derivative Approximations 
 
